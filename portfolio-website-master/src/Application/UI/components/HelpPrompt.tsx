@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-// import eventBus from '../EventBus';
-import { motion } from 'framer-motion';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, type MotionStyle } from 'framer-motion';
 import UIEventBus from '../EventBus';
 
 const HELP_TEXT = 'Click anywhere to begin';
@@ -12,39 +12,61 @@ const HelpPrompt: React.FC<HelpPromptProps> = () => {
     const [visible, setVisible] = useState(true);
     const visRef = useRef(visible);
 
-    const typeHelpText = (i: number, curText: string) => {
-        if (i < HELP_TEXT.length && visRef.current) {
-            setTimeout(() => {
-                window.postMessage(
-                    { type: 'keydown', key: `_AUTO_${HELP_TEXT[i]}` },
-                    '*'
-                );
-
-                setHelpText(curText + HELP_TEXT[i]);
-                typeHelpText(i + 1, curText + HELP_TEXT[i]);
-            }, Math.random() * 120 + 50);
-        }
-    };
-
-    // make a document listener to listen to clicks
-
     useEffect(() => {
-        setTimeout(() => {
+        let typingTimer: ReturnType<typeof setTimeout>;
+        let initialTimer: ReturnType<typeof setTimeout>;
+
+        const typeHelpText = (i: number, curText: string) => {
+            if (i < HELP_TEXT.length && visRef.current) {
+                typingTimer = setTimeout(() => {
+                    window.postMessage(
+                        {
+                            type: 'keydown',
+                            key: `_AUTO_${HELP_TEXT[i]}`,
+                        },
+                        '*'
+                    );
+
+                    const nextText = curText + HELP_TEXT[i];
+                    setHelpText(nextText);
+                    typeHelpText(i + 1, nextText);
+                }, Math.random() * 120 + 50);
+            }
+        };
+
+        const handleMouseDown = () => {
+            setVisible(false);
+        };
+
+        const handleEnterMonitor = () => {
+            setVisible(false);
+        };
+
+        initialTimer = setTimeout(() => {
             typeHelpText(0, '');
         }, 500);
-        document.addEventListener('mousedown', () => {
-            setVisible(false);
-        });
-        UIEventBus.on('enterMonitor', () => {
-            setVisible(false);
-        });
+
+        document.addEventListener('mousedown', handleMouseDown);
+        UIEventBus.on('enterMonitor', handleEnterMonitor);
+
+        return () => {
+            clearTimeout(initialTimer);
+            clearTimeout(typingTimer);
+
+            document.removeEventListener('mousedown', handleMouseDown);
+            UIEventBus.remove('enterMonitor', handleEnterMonitor);
+        };
     }, []);
 
     useEffect(() => {
-        if (visible == false) {
-            window.postMessage({ type: 'keydown', key: `_AUTO_` }, '*');
-        }
         visRef.current = visible;
+
+        if (!visible) {
+            window.postMessage(
+                { type: 'keydown', key: '_AUTO_' },
+                '*'
+            );
+        }
     }, [visible]);
 
     return helpText.length > 0 ? (
@@ -54,13 +76,12 @@ const HelpPrompt: React.FC<HelpPromptProps> = () => {
             style={styles.container}
         >
             <p>{helpText}</p>
+
             <div style={styles.blinkingContainer}>
                 <div className="blinking-cursor" />
             </div>
         </motion.div>
-    ) : (
-        <></>
-    );
+    ) : null;
 };
 
 const vars = {
@@ -77,7 +98,10 @@ const vars = {
     },
 };
 
-const styles: StyleSheetCSS = {
+const styles: {
+    container: MotionStyle;
+    blinkingContainer: React.CSSProperties;
+} = {
     container: {
         position: 'absolute',
         bottom: 64,
@@ -89,9 +113,8 @@ const styles: StyleSheetCSS = {
         display: 'flex',
         alignItems: 'flex-end',
     },
+
     blinkingContainer: {
-        // width: 100,
-        // height: 100,
         marginLeft: 8,
         paddingBottom: 2,
         paddingRight: 4,

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import UIEventBus from '../EventBus';
@@ -5,23 +6,28 @@ import InfoOverlay from './InfoOverlay';
 
 interface InterfaceUIProps {}
 
-const InterfaceUI: React.FC<InterfaceUIProps> = ({}) => {
+const InterfaceUI: React.FC<InterfaceUIProps> = () => {
     const [initLoad, setInitLoad] = useState(true);
     const [visible, setVisible] = useState(false);
     const [loading, setLoading] = useState(true);
     const interfaceRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        UIEventBus.on('loadingScreenDone', () => {
+        const handleLoadingDone = () => {
             setLoading(false);
-        });
+        };
 
-        // find element by id and set ref
+        UIEventBus.on('loadingScreenDone', handleLoadingDone);
+
         const element = document.getElementById('ui-interactive');
-        if (element) {
-            // @ts-ignore
+
+        if (element instanceof HTMLDivElement) {
             interfaceRef.current = element;
         }
+
+        return () => {
+            UIEventBus.remove('loadingScreenDone', handleLoadingDone);
+        };
     }, []);
 
     const initMouseDownHandler = () => {
@@ -32,26 +38,41 @@ const InterfaceUI: React.FC<InterfaceUIProps> = ({}) => {
     useEffect(() => {
         if (!loading && initLoad) {
             document.addEventListener('mousedown', initMouseDownHandler);
+
             return () => {
-                document.removeEventListener('mousedown', initMouseDownHandler);
+                document.removeEventListener(
+                    'mousedown',
+                    initMouseDownHandler
+                );
             };
         }
     }, [loading, initLoad]);
 
     useEffect(() => {
-        UIEventBus.on('enterMonitor', () => {
+        const handleEnterMonitor = () => {
             setVisible(false);
             setInitLoad(false);
+
             if (interfaceRef.current) {
                 interfaceRef.current.style.pointerEvents = 'none';
             }
-        });
-        UIEventBus.on('leftMonitor', () => {
+        };
+
+        const handleLeftMonitor = () => {
             setVisible(true);
+
             if (interfaceRef.current) {
                 interfaceRef.current.style.pointerEvents = 'auto';
             }
-        });
+        };
+
+        UIEventBus.on('enterMonitor', handleEnterMonitor);
+        UIEventBus.on('leftMonitor', handleLeftMonitor);
+
+        return () => {
+            UIEventBus.remove('enterMonitor', handleEnterMonitor);
+            UIEventBus.remove('leftMonitor', handleLeftMonitor);
+        };
     }, []);
 
     return !loading ? (
@@ -65,9 +86,7 @@ const InterfaceUI: React.FC<InterfaceUIProps> = ({}) => {
         >
             <InfoOverlay visible={visible} />
         </motion.div>
-    ) : (
-        <></>
-    );
+    ) : null;
 };
 
 const vars = {
@@ -90,11 +109,9 @@ const vars = {
     },
 };
 
-interface StyleSheetCSS {
-    [key: string]: React.CSSProperties;
-}
-
-const styles: StyleSheetCSS = {
+const styles: {
+    wrapper: React.CSSProperties;
+} = {
     wrapper: {
         width: '100%',
         display: 'flex',
