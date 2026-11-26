@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, type MotionStyle } from 'framer-motion';
 import UIEventBus from '../EventBus';
 import InfoOverlay from './InfoOverlay';
 
@@ -13,9 +13,7 @@ const InterfaceUI: React.FC<InterfaceUIProps> = () => {
     const interfaceRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const handleLoadingDone = () => {
-            setLoading(false);
-        };
+        const handleLoadingDone = () => setLoading(false);
 
         UIEventBus.on('loadingScreenDone', handleLoadingDone);
 
@@ -75,7 +73,9 @@ const InterfaceUI: React.FC<InterfaceUIProps> = () => {
         };
     }, []);
 
-    return !loading ? (
+    if (loading) return null;
+
+    return (
         <motion.div
             initial="hide"
             variants={vars}
@@ -86,7 +86,7 @@ const InterfaceUI: React.FC<InterfaceUIProps> = () => {
         >
             <InfoOverlay visible={visible} />
         </motion.div>
-    ) : null;
+    );
 };
 
 const vars = {
@@ -109,9 +109,7 @@ const vars = {
     },
 };
 
-const styles: {
-    wrapper: React.CSSProperties;
-} = {
+const styles: { wrapper: MotionStyle } = {
     wrapper: {
         width: '100%',
         display: 'flex',
