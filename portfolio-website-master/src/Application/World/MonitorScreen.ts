@@ -133,6 +133,7 @@ export default class MonitorScreen extends EventEmitter {
     /**
      * Creates the iframe for the computer screen
      */
+
     createIframe() {
         // Create container
         const container = document.createElement('div');
@@ -144,20 +145,26 @@ export default class MonitorScreen extends EventEmitter {
         // Create iframe
         const iframe = document.createElement('iframe');
 
-        // Bubble mouse move events to the main application, so we can affect the camera
+        // Bubble mouse and keyboard events to the main application
         iframe.onload = () => {
             if (iframe.contentWindow) {
                 window.addEventListener('message', (event) => {
-                    var evt = new CustomEvent(event.data.type, {
+                    if (!event.data || typeof event.data.type !== 'string') {
+                        return;
+                    }
+
+                    const evt = new CustomEvent(event.data.type, {
                         bubbles: true,
                         cancelable: false,
                     });
 
                     // @ts-ignore
                     evt.inComputer = true;
+
                     if (event.data.type === 'mousemove') {
-                        var clRect = iframe.getBoundingClientRect();
+                        const clRect = iframe.getBoundingClientRect();
                         const { top, left, width, height } = clRect;
+
                         const widthRatio = width / IFRAME_SIZE.w;
                         const heightRatio = height / IFRAME_SIZE.h;
 
@@ -165,14 +172,15 @@ export default class MonitorScreen extends EventEmitter {
                         evt.clientX = Math.round(
                             event.data.clientX * widthRatio + left,
                         );
-                        //@ts-ignore
+
+                        // @ts-ignore
                         evt.clientY = Math.round(
                             event.data.clientY * heightRatio + top,
                         );
-                    } else if (event.data.type === 'keydown') {
-                        // @ts-ignore
-                        evt.key = event.data.key;
-                    } else if (event.data.type === 'keyup') {
+                    } else if (
+                        event.data.type === 'keydown' ||
+                        event.data.type === 'keyup'
+                    ) {
                         // @ts-ignore
                         evt.key = event.data.key;
                     }
@@ -182,15 +190,16 @@ export default class MonitorScreen extends EventEmitter {
             }
         };
 
-        // Default portfolio displayed inside the monitor
-        iframe.src = 'http://localhost:3000/';
+        // Production: deployed MoreshwarOS
+        iframe.src = 'https://moreshwar-portfolio-pi.vercel.app/';
 
-        // Use the local development OS when ?dev is present
+        // Development: use local MoreshwarOS when ?dev is present
         const urlParams = new URLSearchParams(window.location.search);
 
         if (urlParams.has('dev')) {
             iframe.src = 'http://localhost:3000/';
         }
+
         iframe.style.width = this.screenSize.width + 'px';
         iframe.style.height = this.screenSize.height + 'px';
         iframe.style.padding = IFRAME_PADDING + 'px';
