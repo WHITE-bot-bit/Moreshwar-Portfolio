@@ -114,20 +114,72 @@ const SoftwareProjects: React.FC = () => {
                 <br />
 
                 <p>
-                    🖥️ **An Interactive 3D Developer Portfolio** A digital
-                    workspace designed to present my development journey through
-                    an immersive 3D computer environment and a custom
-                    Windows-inspired operating system. **Explore the
-                    Experience** - 👨‍💻 **About:** My background, skills, and
-                    professional journey. - 🚀 **Projects:** Detailed showcases
-                    with technologies, GitHub repositories, and live demos. - ⚙️
-                    **Technology:** Tools and frameworks behind my work. - 📡
-                    **Contact:** Submit a message directly to my inbox. **Built
-                    With:** Three.js • React • TypeScript • JavaScript • WebGL •
-                    Node.js • Express.js **Key Features:** Custom 3D computer
-                    model, interactive desktop interface, animated loading
-                    experience, and immersive navigation. 👾 **System Online —
-                    Explore Beyond the Ordinary.**
+                    <p>
+                        🖥️ <b>An Interactive 3D Developer Portfolio</b>
+                    </p>
+
+                    <p>
+                        A digital workspace designed to present my development
+                        journey through an immersive 3D computer environment and
+                        a custom Windows-inspired operating system.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        <b>🚀 Explore the Experience</b>
+                    </p>
+
+                    <br />
+
+                    <p>
+                        👨‍💻 <b>About:</b> Discover my background, skills, and
+                        professional journey.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        🚀 <b>Projects:</b> Explore detailed project showcases,
+                        technology stacks, GitHub repositories, and live demos.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        ⚙️ <b>Technology:</b> Explore the tools and frameworks
+                        powering my work.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        📡 <b>Contact:</b> Send a message directly through the
+                        portfolio. Each submission is delivered to the
+                        administrator's email with the visitor's contact
+                        details.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        🛠️ <b>Built With:</b> Three.js • React • TypeScript •
+                        JavaScript • WebGL • Node.js • Express.js • HTML • CSS
+                    </p>
+
+                    <br />
+
+                    <p>
+                        👾 <b>Key Features:</b> Custom 3D computer model,
+                        interactive desktop interface, animated loading
+                        experience, and immersive navigation.
+                    </p>
+
+                    <br />
+
+                    <p>
+                        🟢 <b>System Online:</b> Explore Beyond the Ordinary.
+                    </p>
                 </p>
 
                 <br />
