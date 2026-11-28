@@ -54,29 +54,36 @@ const SoftwareProjects: React.FC = () => {
                 <br />
 
                 <p>
-                    Designed and developed a lightweight frontend UI framework
-                    from scratch, exploring the core concepts behind modern
-                    rendering libraries. Implemented element creation, a Virtual
-                    DOM, diffing and reconciliation, and a Fiber-inspired
-                    rendering architecture with state and effect hooks.
+                    🧬 **El Nexo — Frontend Framework & Developer Studio** *⚡
+                    Built from Scratch | JavaScript, HTML, CSS, Node.js,
+                    Express.js, Cloudflare Workers AI, Vercel, Vitest* 🚀 What
+                    if you could understand how a frontend framework works by
+                    building one from the ground up? El Nexo is a lightweight
+                    frontend framework inspired by the internal architecture of
+                    modern rendering libraries, accompanied by an integrated
+                    Developer Studio designed to make framework internals
+                    visible, interactive, and easier to understand. 🧠 **Core
+                    Framework Engine** - 🧩 Custom element creation with
+                    JSX-style syntax. - 🌳 Virtual DOM representation and tree
+                    construction. - ⚡ Efficient diffing and reconciliation
+                    algorithms. - 🔄 Fiber-inspired architecture for incremental
+                    rendering. - 🎣 Custom state and effect hooks. 🛸
+                    **Developer Studio** - 💻 Live code playground for
+                    experimenting with components. - 🔍 Component Explorer and
+                    Fiber Inspector. - 🌳 Visualise rendering and reconciliation
+                    activity. - 📊 Runtime and performance visualisation. - 🤖
+                    Integrated Cloudflare Workers AI assistant for context-aware
+                    code explanations. 🧪 **Engineering & Testing** 111
+                    automated tests across 9 test files using Vitest, validating
+                    core framework behaviour and Developer Studio functionality.
+                    ⚙️ **Technology Stack** JavaScript • HTML • CSS • Node.js •
+                    Express.js • Cloudflare Workers AI • Vercel • Vitest 👾
+                    **Mission:** Explore the internals of frontend rendering,
+                    not just use the framework — build it, inspect it, and
+                    understand it.
                 </p>
 
                 <br />
-
-                <p>
-                    Extended the framework with an integrated Developer Studio
-                    featuring a live code playground, Component Explorer, Fiber
-                    Inspector, and performance visualisation. Integrated a
-                    Cloudflare Workers AI assistant for context-aware code
-                    explanations.
-                </p>
-
-                <br />
-
-                <p>
-                    <b>Testing:</b> 111 passing automated tests across 9 test
-                    files using Vitest.
-                </p>
             </div>
 
             {/* PORTFOLIO */}
@@ -106,17 +113,37 @@ const SoftwareProjects: React.FC = () => {
 
                 <p>
                     <b>
-                        Interactive Retro Desktop Portfolio | React, TypeScript,
-                        CSS, Framer Motion
+                        👾 3D Interactive OS Portfolio 🖥️ Immersive 3D
+                        Experience | React, TypeScript, Three.js, WebGL
                     </b>
                 </p>
 
                 <br />
 
                 <p>
-                    Developed an interactive portfolio inspired by classic
-                    desktop operating systems, combining a retro interface with
-                    modern web technologies.
+                    🚀 Not just another portfolio — it's a digital workspace
+                    waiting to be explored. Step into my virtual computer setup,
+                    where a realistic 3D environment meets a custom-built,
+                    Windows-inspired operating system. Navigate through my
+                    developer journey, explore projects, discover technical
+                    skills, and interact with a retro desktop experience brought
+                    to life in the browser. 🛸 What's Inside the System? 👨‍🚀
+                    About Me: Explore my background, journey, and developer
+                    identity. 💻 Project Universe: Discover projects with
+                    detailed descriptions, technology stacks, GitHub
+                    repositories, and live demos. ⚙️ Tech Arsenal: Explore the
+                    technologies and tools behind my work. 📡 Experience:
+                    Navigate through my professional and learning journey. 👽
+                    Contact Transmission: Send a message directly through the
+                    portfolio contact system. Every submission is delivered to
+                    the administrator's email inbox, including the visitor's
+                    contact details, ready for a response. 🔧 Under the Hood
+                    Three.js • React • TypeScript • JavaScript • WebGL • HTML •
+                    CSS • Node.js • Express.js 🌌 The Experience Custom 3D
+                    computer model, realistic textures and lighting, interactive
+                    desktop windows, animated loading sequences, camera
+                    controls, and a retro-inspired interface. Status: 🟢 Online
+                    — System Ready for Exploration.
                 </p>
 
                 <br />
